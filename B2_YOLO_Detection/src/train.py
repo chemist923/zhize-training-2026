@@ -1,0 +1,14 @@
+from ultralytics import YOLO
+
+
+def main():
+    model = YOLO("yolov8n.pt")
+    model.train(
+        data="dataset/data.yaml",
+        epochs=10,
+        imgsz=640,
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,22 @@
+flowchart LR
+    Agent[智能体 Agent<br/>策略网络 Policy Network]
+    Env[环境 Environment<br/>四足机器狗仿真/实物]
+
+    Agent -->|输出动作 Action<br/>12个关节的目标角度/力矩| Env
+    Env -->|反馈观测 Observation| Agent
+
+    subgraph Obs[观测 Observation]
+        O1[机身 IMU<br/>姿态/角速度]
+        O2[关节角度/速度]
+        O3[机身线速度]
+    end
+
+    subgraph Rwd[奖励 Reward]
+        R1[前进速度奖励<br/>正向激励快速前进]
+        R2[姿态平稳度奖励<br/>保持机身水平稳定]
+        R3[能耗惩罚<br/>惩罚关节力矩过大]
+    end
+
+    Env --> Obs
+    Env --> Rwd
+    Rwd --> Agent
